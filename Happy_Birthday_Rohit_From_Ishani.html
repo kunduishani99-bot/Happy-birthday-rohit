@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Rohit ❤️</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:linear-gradient(#120018,#3a0a4d);color:#fff;overflow:hidden}
+#cover,#main{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;padding:20px;text-align:center}
+button{padding:14px 26px;border:none;border-radius:30px;font-size:18px;background:#ff4d88;color:#fff;cursor:pointer}
+#main{display:none}
+#msg{max-width:700px;font-size:1.2rem;line-height:1.8;white-space:pre-wrap}
+.heart{position:fixed;bottom:-20px;font-size:20px;animation:float 8s linear infinite}
+@keyframes float{to{transform:translateY(-110vh);opacity:0}}
+</style></head>
+<body>
+<div id="cover">
+<h1>🎁 A Little Surprise For The Birthday Boy 🎁</h1>
+<p>Made with love by Ishani ❤️</p>
+<button onclick="openGift()">Open My Heart ❤️</button>
+</div>
+<div id="main">
+<h1>Happy Birthday, Rohit ❤️</h1>
+<div id="msg"></div>
+<button onclick="alert('One last surprise...\\n\\nIf I had one wish today, it would be to celebrate every one of your birthdays with you. ❤️\\n\\nForever cheering for you.\\n— Yours, Ishani')">One Last Surprise 🎁</button>
+</div>
+<script>
+const text=`Out of all the people in this world, I'm grateful life let our paths cross.
+
+Every laugh, every silly fight, every late-night conversation and every memory with you has become a part of my heart.
+
+On your birthday, I don't just wish you success and happiness—I wish you peace, endless smiles, and the courage to chase every dream you have.
+
+I don't know what the future holds, but I know this:
+wherever life takes us, a part of my heart will always smile because it once found you.
+
+Happy Birthday, my love. ❤️
+
+Forever cheering for you.
+— Yours, Ishani 🌙`;
+function openGift(){
+document.getElementById('cover').style.display='none';
+document.getElementById('main').style.display='flex';
+let i=0;const el=document.getElementById('msg');
+const t=setInterval(()=>{el.textContent+=text[i++]||'';if(i>text.length)clearInterval(t)},25);
+}
+setInterval(()=>{
+let h=document.createElement('div');
+h.className='heart';h.textContent='❤';
+h.style.left=Math.random()*100+'vw';
+h.style.animationDuration=(5+Math.random()*5)+'s';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),10000);
+},300);
+</script></body></html>
